@@ -1,0 +1,5 @@
+{
+  "name": "ticket-writer-api",
+  "private": true,
+  "type": "module"
+}
