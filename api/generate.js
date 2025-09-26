@@ -5,14 +5,18 @@
 export default async function handler(req, res) {
   // --- CORS: allow your GitHub Pages origin only ---
   const origin = req.headers.origin || "";
-const allowedOrigins = ["https://joelittle-sage.github.io"];
+const allowedOrigins = [
+  "https://joelittle-sage.github.io" // production (GitHub Pages)
+  // add "http://localhost:3000" here if you test locally later
+];
 if (allowedOrigins.includes(origin)) {
   res.setHeader("Access-Control-Allow-Origin", origin);
 }
-  res.setHeader("Vary", "Origin");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-  if (req.method === "OPTIONS") return res.status(204).end();
+res.setHeader("Vary", "Origin");
+res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+if (req.method === "OPTIONS") return res.status(204).end();
+
   // --------------------------------------------------
 
   if (req.method !== "POST") {
